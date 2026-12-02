@@ -1,172 +1,1020 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aisvarya Chandrasekar</title>
-  <meta name="description" content="Aisvarya Chandrasekar is a computational journalist at the Tow Center for Digital Journalism, studying AI tools in journalism. PollFinder.ai, Tow Center, Columbia Journalism Review.">
-  <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="preload" href="data/projects.json?v=60" as="fetch">
-  <link rel="preload" href="data/speaking.json?v=14" as="fetch">
-  <link rel="preload" href="fonts/HelveticaNeueRoman.otf" as="font" type="font/otf" crossorigin>
-  <link rel="preload" href="assets/thumb-red-bull.jpg" as="image">
-  <link rel="preload" href="assets/SVG/Asset%202.svg" as="image">
-  <link rel="stylesheet" href="styles.css?v=link-style-5">
+  <style>
+    html { position: relative; min-height: 100%; background: #f5f2e8 url("portfolio-v2/media/paper.jpg") repeat; }
+    :root {
+      --serif: Georgia, serif;
+      --ink: #32392f;
+      --muted: #565c52;
+      --link: #435e40;
+      --rose: #a36a89;
+    }
+    html { overscroll-behavior-y: none; }
+    body {
+      --gutter: clamp(1.25rem, 3vw, 3rem);
+      --margin-rule: 1px solid rgb(165 105 92 / 38%);
+      display: grid;
+      grid-template-columns: clamp(12rem, 19vw, 17rem) minmax(0, 1fr);
+      max-width: 105rem;
+      min-height: 100svh;
+      box-sizing: border-box;
+      padding-inline: var(--gutter);
+      margin: auto;
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    .site-header { padding: var(--gutter) var(--gutter) 0 0; }
+    main { padding: var(--gutter); padding-right: 0; border-left: var(--margin-rule); min-width: 0; }
+    main > .category { margin-top: 0; max-width: 64rem; }
+    main > #side-quests { max-width: 82rem; }
+    h1, .category h2 { font-family: var(--serif); font-weight: 400; line-height: 1.2; }
+    h1 { margin: 0 0 1.5rem; font-size: clamp(1.7rem, 4vw, 2.25rem); }
+    h1 a { display: block; width: fit-content; max-width: 100%; color: inherit; text-decoration: none; }
+    a { color: var(--link); text-underline-offset: .2em; text-decoration-color: #9da996; }
+    a:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-color: currentColor; }
+    .title-handwriting { display: block; width: min(100%, 20rem); height: auto; }
+    .intro { max-width: 54ch; font: 1.12rem/1.65 var(--serif); }
+    .intro p a { color: var(--rose); text-decoration-color: currentColor; }
+    .intro p { margin: 0 0 .8rem; }
+    nav { margin-top: 1.75rem; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: 0; padding: 0; list-style: none; }
+    .garden-drawing { display: none; }
+    .home-layout { max-width: 68rem; }
+    .home-layout:has(.intro:not([hidden])) {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: center;
+      gap: clamp(.75rem, 4vw, 3rem);
+    }
+    .home-layout:has(.intro:not([hidden])) .garden-drawing {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+      filter: brightness(1.025);
+      opacity: .94;
+    }
+    .site-header > nav ul { flex-direction: column; gap: .25rem 1.25rem; font: 1rem/1.4 var(--serif); }
+    .site-header > nav a {
+      display: inline-block;
+      padding-block: .35rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .site-header .collection-menu[hidden] { display: none; }
+    .site-header nav .collection-menu { margin-left: 1rem; padding-left: 0; gap: 0; font-size: .92rem; }
+    .site-header .collection-menu a { padding-block: .3rem; }
+    .site-header > nav a:is(:hover, :focus-visible, [aria-current]) {
+      color: var(--link);
+      text-decoration: none;
+    }
+    @media (max-width: 44rem) {
+      body { display: block; }
+      .site-header { padding: var(--gutter) 0 .75rem; border-bottom: var(--margin-rule); }
+      .site-header h1 { max-width: 17rem; margin-bottom: .5rem; }
+      .site-header nav { margin-top: 0; }
+      .site-header > nav > ul { flex-direction: row; }
+      .site-header nav .collection-menu { flex-direction: column; }
+      main { border: 0; padding: 1.5rem 0; }
+    }
+    @media (max-width: 32rem) {
+      .home-layout:has(.intro:not([hidden])) {
+        grid-template-columns: 43% minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+    body:has(.intro:not([hidden])) {
+      display: block;
+      max-width: 68rem;
+      padding: clamp(2rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3rem);
+      box-sizing: content-box;
+      min-height: auto;
+    }
+    body:has(.intro:not([hidden])) .site-header { display: none; }
+    body:has(.intro:not([hidden])) main { padding: 0; border: 0; }
+    .collection-menu[hidden] { display: none; }
+    .site-header nav a[aria-current] { font-style: italic; font-weight: 600; }
+    .category { margin-top: 2.25rem; }
+    .category h2 { margin: 0 0 1rem; font-size: 1.6rem; }
+
+    .photo-gallery {
+      columns: 2;
+      column-gap: clamp(.75rem, 2.5vw, 1.5rem);
+    }
+
+    .photo-gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-bottom: clamp(.75rem, 2.5vw, 1.5rem);
+      break-inside: avoid;
+    }
+
+    @media (max-width: 30rem) {
+      .photo-gallery { columns: 1; }
+    }
+
+    .photo-gallery.is-album {
+      columns: auto;
+      display: grid;
+      grid-template-columns: repeat(var(--spread-columns, 2), minmax(0, 1fr));
+      gap: .375rem;
+      align-items: center;
+    }
+    #photos:not([hidden]) {
+      height: calc(100svh - 2 * var(--gutter));
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+    .is-album img { object-fit: contain; margin: 0; }
+    .collection { margin-block: 0; }
+    @media (max-width: 44rem) {
+      body:has(#photos:not([hidden])) {
+        display: grid;
+        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+        height: 100svh;
+      }
+      body:has(#photos:not([hidden])) main { padding-block: .5rem; min-height: 0; }
+      #side-quests:has(#photos:not([hidden])), #photos:not([hidden]) { height: 100%; }
+      .site-header nav #side-quests-menu { flex-direction: row; flex-wrap: wrap; column-gap: .6rem; }
+    }
+    @media (min-width: 44.01rem) {
+      .site-header { position: sticky; top: 0; align-self: start; max-height: 100dvh; overflow-y: auto; box-sizing: border-box; }
+    }
+    .photo-gallery.is-album {
+      flex: 1;
+      min-height: 0;
+      grid-auto-rows: minmax(0, 1fr);
+    }
+    .is-album img { height: 100%; min-height: 0; }
+    .is-album.is-pair img:not([hidden]) { object-position: right center; }
+    .is-album.is-pair img:not([hidden]) ~ img:not([hidden]) { object-position: left center; }
+    .photo-gallery.is-album[data-count="3"]:not([hidden]) {
+      container-type: size;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3px;
+    }
+    .is-album[data-count="3"] img {
+      width: auto;
+      height: min(100cqh, calc((100cqw - 6px) / var(--combined-ratio, 3)));
+    }
+    .photo-gallery.is-album[data-count="4"] {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-rows: minmax(0, var(--upper-height, 1fr)) minmax(0, 1fr);
+      gap: 3px;
+      grid-template-areas: "lead middle upper" "lead middle lower";
+      max-width: 82rem;
+      width: 100%;
+      align-self: center;
+    }
+    .is-album[data-count="4"] img:nth-child(1 of :not([hidden])) { grid-area: lead; object-position: right center; }
+    .is-album[data-count="4"] img:nth-child(2 of :not([hidden])) { grid-area: middle; height: 76%; }
+    .is-album[data-count="4"] img:nth-child(3 of :not([hidden])) { grid-area: upper; object-position: left bottom; }
+    .is-album[data-count="4"] img:nth-child(4 of :not([hidden])) { grid-area: lower; object-position: left top; }
+    @media (max-width: 44rem) {
+      .photo-gallery.is-album[data-count="4"] {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        grid-template-areas: "lead middle" "lead upper" "lower lower";
+      }
+      .is-album[data-count="4"] img:nth-child(2 of :not([hidden])) { height: 100%; object-position: left bottom; }
+      .is-album[data-count="4"] img:nth-child(3 of :not([hidden])) { object-position: left top; }
+      .is-album[data-count="4"] img:nth-child(4 of :not([hidden])) { object-position: center top; }
+    }
+    .is-album img[hidden] { display: none; }
+    #photos:not([hidden]):has(.is-album) {
+      position: relative;
+      --arrow-width: clamp(1.8rem, 3vw, 2.75rem);
+      padding-inline: var(--arrow-width);
+    }
+    .album-controls:not([hidden]) { text-align: center; line-height: 1.25rem; }
+    .album-controls button {
+      position: absolute;
+      top: calc(50% - .625rem);
+      transform: translateY(-50%);
+      width: var(--arrow-width);
+      min-height: 2.75rem;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--link);
+      cursor: pointer;
+      font: 1.25rem var(--serif);
+    }
+    .album-controls button:first-child { left: 0; }
+    .album-controls button:last-child { right: 0; }
+    .album-controls button:disabled { opacity: .35; cursor: default; }
+    .album-controls output { font-size: .875rem; }
+
+    .illustration-gallery { columns: 2; column-gap: 1.25rem; }
+    .illustration-gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+      break-inside: avoid;
+      margin-bottom: 1rem;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      align-items: start;
+      gap: 1.5rem;
+    }
+    .playground-intro { max-width: 36em; margin: 0 0 1.25rem; color: var(--muted); }
+    .playground-grid--golu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .playground-card-link-wrap { display: block; text-decoration: none; }
+    .playground-card-link-wrap:hover h3 { text-decoration: underline; }
+    .playground-card-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .playground-card-image--top img { object-position: center top; }
+    .playground-card-body { padding-top: .5rem; }
+    .playground-card-title { margin: 0; font-size: 1rem; font-weight: 500; }
+    .origami-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: 1rem;
+    }
+    .origami-gallery img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .origami-gallery .top-crop { object-position: center 20%; }
+
+    @media (max-width: 500px) {
+      .playground-grid--golu { grid-template-columns: 1fr; }
+    }
+
+    #golu-2026 { max-width: none; }
+    #golu-2026 .chessboard-splash { width: 100%; height: auto; max-height: none; }
+    .finished-pair img { height: auto; }
+    .golu-year { max-width: 52rem; }
+    .golu-year .golu-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem; margin-block: 1.25rem; }
+    .golu-year figure { margin: 0; }
+    .golu-year img, .golu-year video { display: block; width: 100%; max-height: 70svh; object-fit: contain; }
+    .golu-year figcaption, .golu-year p { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
+    .golu-year :is(h3, h4) { margin: 1.5rem 0 .75rem; font: 1.1rem/1.3 var(--serif); }
+    .project img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      margin-bottom: .5rem;
+    }
+    #ai-and-the-news .series-intro { max-width: 65ch; margin: 0 0 1.5rem; }
+    .reporting-projects + .reporting-projects { margin-top: clamp(2rem, 5vw, 3.5rem); }
+
+    .research-projects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 2rem 1.5rem;
+    }
+
+    .research-card[hidden] { display: none; }
+    .more-research {
+      margin: .75rem 0 1rem;
+      padding: .4rem 0;
+      border: 0;
+      background: transparent;
+      color: var(--link);
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+      cursor: pointer;
+    }
+    .research-card { display: grid; text-decoration: none; }
+    .research-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+    .research-title { margin-top: .5rem; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+    .research-description { margin-top: .25rem; color: var(--muted); font-size: .95rem; }
+    a.research-title, .talk-list h3 a, a.research-card:is(:hover, :focus-visible) { text-decoration: none; }
+    a.research-title:is(:hover, :focus-visible), .talk-list h3 a:is(:hover, :focus-visible),
+    a.research-card:is(:hover, :focus-visible) .research-title { text-decoration: underline; }
+
+    @media (max-width: 30rem) {
+      .research-projects { grid-template-columns: 1fr; }
+    }
+
+    .reporting-projects { max-width: 48rem; }
+    .reporting-projects .series-intro { font: .9375rem/1.55 var(--serif); }
+    .reporting-projects .research-projects { grid-template-columns: 1fr; gap: 1.75rem; }
+    .reporting-projects .research-card {
+      grid-template-columns: clamp(4rem, 10vw, 7rem) minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      align-content: center;
+      column-gap: clamp(1rem, 3vw, 2rem);
+    }
+    .reporting-projects .research-image { grid-row: 1 / 3; align-self: start; }
+    .reporting-projects .research-title { align-self: end; margin: 0; font: 1.0625rem/1.3 var(--serif); }
+    .reporting-projects .research-description { margin-top: .625rem; font-size: .875rem; }
+    @media (max-width: 32rem) {
+      .reporting-projects .research-card { grid-template-columns: 1fr; }
+      .reporting-projects .research-image { display: none; }
+    }
+
+    .photo-gallery[hidden] { display: none; }
+    @media (max-width: 36rem) {
+      .is-album { --mobile-columns: min(2, var(--spread-columns)); }
+      .photo-gallery.is-album { grid-template-columns: repeat(var(--mobile-columns), minmax(0, 1fr)); }
+    }
+    .project-notes { grid-column: -2 / -1; margin-top: .45rem; }
+    .project-notes, .methodology, .talk-list { font-size: .875rem; }
+    .methodology { display: block; width: fit-content; margin-top: .5rem; }
+    #speaking-title { margin-bottom: 2rem; }
+    .talk-list { list-style: none; margin: 0; padding: 0; max-width: 47rem; }
+    .talk-list li {
+      display: grid;
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: .3rem 1.25rem;
+      padding-block: 1.15rem;
+    }
+    .talk-list li:first-child { padding-top: 0; }
+    .talk-list li + li { border-top: 1px solid rgb(80 76 60 / 16%); }
+    .talk-list time { grid-column: 1; grid-row: 1 / 3; font: italic .95rem/1.5 var(--serif); color: #78526a; }
+    .talk-list li > :not(time) { grid-column: 2; }
+    #data-stories { max-width: 48rem; }
+    #data-stories .research-projects {
+      gap: 2rem clamp(1.25rem, 3vw, 2rem);
+    }
+    #data-stories .research-card {
+      align-self: stretch;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: .5rem;
+      align-items: start;
+    }
+    #data-stories .research-title { margin: 0; }
+    #data-stories .research-image img { aspect-ratio: 16 / 9; object-position: left bottom; }
+    #data-stories .research-image img[src$=".jpg"] { object-fit: cover; object-position: center; }
+    #data-stories .research-title, .talk-list h3 { font: 1.0625rem/1.3 var(--serif); }
+    #data-stories .research-description { margin: 0; font-size: .875rem; }
+    .talk-list h3 { margin: 0; }
+    .talk-list h3 a { text-decoration-thickness: 1px; }
+    .talk-list small { color: var(--muted); font-size: .8rem; }
+    .talk-list p { margin: .2rem 0 0; max-width: 65ch; }
+    .talk-list li > a { justify-self: start; margin-top: .2rem; font-size: .8rem; }
+    @media (max-width: 38rem) {
+      .talk-list li { grid-template-columns: minmax(0, 1fr); }
+      .talk-list li > :not(time), .talk-list time { grid-column: 1; grid-row: auto; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      :root.page-handoff::view-transition-old(root) {
+        animation: intro-out 260ms ease-in-out both;
+      }
+      :root.page-handoff::view-transition-new(root) {
+        animation: section-in 320ms ease-in-out both;
+      }
+      @keyframes intro-out { to { opacity: 0; } }
+      @keyframes section-in { from { opacity: 0; } }
+    }
+  </style>
 </head>
-<body class="home-page">
-  <div class="page">
-    <header class="header">
-      <div class="header-inner">
-        <h1 class="name">Aisvarya Chandrasekar</h1>
-        <div class="header-blurb">
-          <p>I’m a computational journalist and fellow at the <a href="https://towcenter.columbia.edu/" target="_blank" rel="noopener">Tow Center for Digital Journalism</a>. I study how AI shapes news, build tools for reporting, and use data to tell stories about everything from industry influence in scientific research to slang in the crossword.</p>
-          <p>I love making things and trying out new mediums and methods. I’m usually picking up a new hobby or working on a <a href="playground.html">side quest</a>.</p>
+<body>
+  <header class="site-header">
+    <h1><a href="#"><img class="title-handwriting" src="portfolio-v2/media/aisvarya-handwriting.png" width="1250" height="274" alt="Hello! I’m Aisvarya"></a></h1>
+      <nav aria-label="Portfolio categories">
+        <ul>
+          <li><a href="#ai-and-the-news">ai + news</a>
+            <ul id="ai-menu" class="collection-menu">
+              <li><a href="#research-title">how ai shapes the news</a></li>
+              <li><a href="#ai-for-news">ai for news</a></li>
+            </ul>
+          </li>
+          <li><a href="#data-stories">data &amp; visual stories</a></li>
+          <li>
+            <a href="#side-quests">side quests</a>
+            <ul id="side-quests-menu" class="collection-menu">
+              <li><a href="#photos">photos</a></li>
+              <li><a href="#golu">golu</a></li>
+              <li><a href="#illustrations">illustrations</a></li>
+              <li><a href="#origami">origami</a></li>
+            </ul>
+          </li>
+          <li><a href="#speaking">speaking and presentations</a></li>
+        </ul>
+      </nav>
+  </header>
+  <main aria-label="Portfolio projects">
+    <div class="home-layout">
+      <img class="garden-drawing" src="portfolio-v2/media/flowers-cutout.webp" width="887" height="933" alt="">
+        <header class="intro">
+          <p>I’m a computational journalist and fellow at the Tow Center for Digital Journalism. I study <a href="#ai-and-the-news">how AI shapes news</a>, build tools for reporting, and use <a href="#data-stories">data to tell stories</a>, from industry influence in scientific research to slang in the crossword.</p>
+          <p>I’m usually picking up a new hobby or working on a <a href="#side-quests">side quest</a>.</p>
+        </header>
+    </div>
+    <div class="category" id="ai-and-the-news">
+      <section class="reporting-projects" aria-labelledby="research-title">
+        <header class="section-header">
+          <h2 id="research-title" class="section-title">how ai shapes the news</h2>
+          <p class="series-intro">As more people get their news through AI platforms, the choices AI companies make, their relationship with publishers, and the limits of their technology decide which reporting gets seen and credited. I design experiments and write about how AI is reshaping journalism. Most of this work is done in collaboration with Klaudia Jaźwińska and published on <a href="https://www.cjr.org/author/aisvarya-chandrasekar">Columbia Journalism Review</a>.</p>
+        </header>
+        <div class="research-projects" id="news-research-projects">
+          <article class="research-card">
+            <span class="research-image"><img src="assets/SVG/Asset 2.svg" alt="" loading="lazy" decoding="async"></span>
+            <a class="research-title" href="https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php">AI Search Has a Citation Problem</a>
+            <span class="research-description">We tested eight AI search tools on their ability to identify and cite news articles. We found that more than 60 percent of their responses contained errors, often delivered with unwarranted confidence. The tools misattributed reporting, linked to copied or syndicated versions, and invented URLs.</span>
+          <p class="project-notes">This report has been covered by <a href="https://www.niemanlab.org/2025/03/ai-search-engines-fail-to-produce-accurate-citations-in-over-60-of-tests-according-to-new-tow-center-study/" target="_blank" rel="noopener">Nieman Lab</a>, <a href="https://arstechnica.com/ai/2025/03/ai-search-engines-give-incorrect-answers-at-an-alarming-60-rate-study-says/" target="_blank" rel="noopener">Ars Technica</a>, <a href="https://www.axios.com/newsletters/axios-login-7b9e5139-d1f2-4fcb-84ff-9002097f5489.html?chunk=0" target="_blank" rel="noopener">Axios</a>, <a href="https://elpais.com/proyecto-tendencias/2025-04-25/citas-falsas-y-respuestas-confiadamente-incorrectas-los-chatbots-son-incapaces-de-atribuir-las-informaciones.html" target="_blank" rel="noopener">El País</a>, and others.</p>
+          </article>
+          <a class="research-card" href="https://www.cjr.org/tow_center/why-ai-models-are-bad-at-verifying-photos.php">
+            <span class="research-image"><img src="assets/thumb-photo-verification.png" alt="" loading="lazy" decoding="async"></span>
+            <span class="research-title">Why AI Models Are Bad at Verifying Photos</span>
+            <span class="research-description">People are increasingly using AI to fact-check images. But these tools can give convincing, misleading answers about whether an image is real and where it came from, contributing to misinformation. We tested whether AI chatbots could verify news photographs and establish their provenance, and examined how they reasoned through the task.</span>
+          </a>
+          <a class="research-card" href="https://tow.cjr.org/ai-deals-lawsuits/">
+            <span class="research-image"><img src="assets/thumb-ai-deals.gif" alt="" loading="lazy" decoding="async"></span>
+            <span class="research-title">AI Deals and Disputes Tracker</span>
+            <span class="research-description">The relationships between news publishers and AI companies can be hard to follow. A publisher can license content to one company, sue another, and receive grant funding from a third. We designed a tracker and created visualizations to help readers explore the various relationships between publishers and AI companies.</span>
+          </a>
+          <a class="research-card" href="https://www.cjr.org/tow_center/chatbots-memory-remember-users-conversations-history-openai-sam-altman-llm-gemini.php">
+            <span class="research-image"><img src="assets/thumb-chatbot-memory.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="research-title">Your Chatbot’s Memory of You Can Shape the Information You See</span>
+            <span class="research-description">AI companies promise that remembering users makes chatbots more helpful, but how do those memories shape the information people receive? I reported on research into how memory and personalization can reinforce users’ beliefs, shape answers, and leave people with less control over stored information than companies suggest.</span>
+          </a>
+          <a class="research-card" href="https://www.cjr.org/tow_center/ai-chatbots-can-search-the-web-so-why-dont-they.php">
+            <span class="research-image"><img src="assets/thumb-ai-web-search.jpeg" alt="" loading="lazy" decoding="async"></span>
+            <span class="research-title">AI Chatbots Can Search the Web—So Why Don’t They?</span>
+            <span class="research-description">AI chatbots can search for current information, but they don’t always choose to. We explain why these tools sometimes skip web search, how that can lead to confidently wrong answers about the news, and why those failures demand accountability from platforms.</span>
+          </a>
+          <a class="research-card" href="https://www.cjr.org/analysis/how-ai-browsers-sneak-past-blockers-and-paywalls.php">
+            <span class="research-image"><img src="assets/thumb-ai-browsers.png" alt="" loading="lazy" decoding="async"></span>
+            <span class="research-title">How AI Browsers Sneak Past Blockers and Paywalls</span>
+            <span class="research-description">We tested how AI browsers access news articles that publishers try to restrict. Our reporting explains how agents can appear as ordinary browser sessions and read text hidden by some paywalls, complicating publishers’ efforts to control how their work is used.</span>
+          </a>
         </div>
-        <div class="header-icons" aria-label="Social links">
-          <a class="header-icon" href="https://bsky.app/profile/aisvarya17.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky">
-            <img src="assets/bluesky-icon.png" alt="Bluesky">
-          </a>
-          <a class="header-icon" href="https://substack.com/@aisvaryachandrasekar" target="_blank" rel="noopener noreferrer" aria-label="Substack">
-            <img src="assets/substack-icon.png" alt="Substack">
-          </a>
-          <a class="header-icon" href="mailto:ac5231@columbia.edu" aria-label="Email">
-            <img src="assets/email-icon.svg" alt="Email">
-          </a>
-        </div>
+        <button class="more-research" type="button" aria-controls="news-research-projects" hidden>see more</button>
+        <a class="more-research" id="cjr-archive" href="https://www.cjr.org/author/aisvarya-chandrasekar">see more on CJR</a>
+      </section>
+      <section class="reporting-projects" aria-labelledby="ai-for-news">
+        <header class="section-header">
+          <h2 id="ai-for-news" class="section-title">ai for news</h2>
+          <p class="series-intro">I experiment with how we can use AI responsibly to help reporters find leads in data that’s hard to sift through manually.</p>
+        </header>
+      <div class="research-projects" role="region" aria-label="AI for news projects">
+        <a class="research-card" href="https://www.theexamination.org/articles/red-bull-alcohol-research-methodology">
+          <span class="research-image"><img src="assets/thumb-red-bull.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="research-title">How AI helped us uncover Red Bull’s influence on energy drink research</span>
+          <span class="research-description">We used an LLM to map financial ties between energy drink companies and researchers for The Examination. We verified the extracted disclosures and built a network graph to help reporters find leads.</span>
+        </a>
+        <a class="research-card" href="https://www.pollfinder.ai/">
+          <span class="research-image"><img src="assets/thumb-pollfinder.png" alt="" loading="lazy" decoding="async"></span>
+          <span class="research-title">PollFinder</span>
+          <span class="research-description">PollFinder uses language models to extract polling details from press releases and PDFs. It helps newsrooms standardize and track election and issue polls across outlets.</span>
+        </a>
       </div>
-    </header>
-
-    <main class="main">
-      <section class="section research-series" aria-labelledby="research-title">
-        <header class="section-header">
-          <h2 id="research-title" class="section-title">AI &amp; the news</h2>
-          <p class="series-intro">As more people get their news through AI platforms, the choices AI companies make, their relationship with publishers, and the limits of their technology decide which reporting gets seen and credited. I design experiments and write about how AI is reshaping journalism. Most of this work is done in collaboration with Klaudia Jaźwińska.</p>
-        </header>
-        <div id="ai-research-grid" class="grid" aria-busy="true" aria-live="polite"></div>
-        <details class="additional-research">
-          <summary class="talk-see-more">More AI &amp; news work</summary>
-          <ul>
-              <li class="additional-article">
-                <a class="additional-article-image" href="https://www.cjr.org/tow_center/chatbots-memory-remember-users-conversations-history-openai-sam-altman-llm-gemini.php" target="_blank" rel="noopener">
-                  <img src="assets/thumb-chatbot-memory.jpg" alt="Illustration accompanying reporting on chatbot memory and personalization" loading="lazy" decoding="async">
-                </a>
-                <div class="additional-article-main">
-                  <time datetime="2026-04-09">Apr 9, 2026</time>
-                  <h3><a href="https://www.cjr.org/tow_center/chatbots-memory-remember-users-conversations-history-openai-sam-altman-llm-gemini.php" target="_blank" rel="noopener">Your Chatbot’s Memory of You Can Shape the Information You See</a></h3>
-                  <p>AI companies promise that remembering users makes chatbots more helpful, but how do those memories shape the information people receive? I reported on research into how memory and personalization can reinforce users’ beliefs, shape answers, and leave people with less control over stored information than companies suggest.</p>
-                </div>
-              </li>
-              <li class="additional-article">
-                <a class="additional-article-image" href="https://www.cjr.org/tow_center/ai-chatbots-can-search-the-web-so-why-dont-they.php" target="_blank" rel="noopener">
-                  <img src="assets/thumb-ai-web-search.jpeg" alt="Illustration accompanying reporting on AI web search" loading="lazy" decoding="async">
-                </a>
-                <div class="additional-article-main">
-                  <time datetime="2026-01-27">Jan 27, 2026</time>
-                  <h3><a href="https://www.cjr.org/tow_center/ai-chatbots-can-search-the-web-so-why-dont-they.php" target="_blank" rel="noopener">AI Chatbots Can Search the Web—So Why Don’t They?</a></h3>
-                  <p>AI chatbots can search for current information, but they don’t always choose to. We explain why these tools sometimes skip web search, how that can lead to confidently wrong answers about the news, and why those failures demand accountability from platforms.</p>
-                </div>
-              </li>
-              <li class="additional-article">
-                <a class="additional-article-image" href="https://www.cjr.org/analysis/how-ai-browsers-sneak-past-blockers-and-paywalls.php" target="_blank" rel="noopener">
-                  <img src="assets/thumb-ai-browsers.png" alt="ChatGPT Atlas logo displayed on a phone" loading="lazy" decoding="async">
-                </a>
-                <div class="additional-article-main">
-                  <time datetime="2025-10-30">Oct 30, 2025</time>
-                  <h3><a href="https://www.cjr.org/analysis/how-ai-browsers-sneak-past-blockers-and-paywalls.php" target="_blank" rel="noopener">How AI Browsers Sneak Past Blockers and Paywalls</a></h3>
-                  <p>We tested how AI browsers access news articles that publishers try to restrict. Our reporting explains how agents can appear as ordinary browser sessions and read text hidden by some paywalls, complicating publishers’ efforts to control how their work is used.</p>
-                </div>
-              </li>
-          </ul>
-          <div class="talk-less-wrap">
-            <a class="talk-see-more" href="https://www.cjr.org/author/aisvarya-chandrasekar" target="_blank" rel="noopener">All CJR articles</a>
-          </div>
-        </details>
       </section>
-      <section class="section">
+    </div>
+
+    <section class="category" id="data-stories" aria-labelledby="data-stories-title">
+      <h2 id="data-stories-title" class="section-title">data &amp; visual stories</h2>
+      <div class="research-projects" role="region" aria-label="Data and visual stories projects">
+        <article class="research-card">
+          <span class="research-image"><img src="assets/SVG/Asset%204.svg" alt="" loading="lazy" decoding="async"></span>
+          <a class="research-title" href="https://aishichandra.github.io/Ohio-Library-final/">Balancing the Books</a>
+          <div class="research-description">Ohio’s library funding system was designed to distribute resources more equitably across counties. I examined how that model changed as libraries increasingly turned to local levies, and what the shift meant for communities with different property-tax bases.
+            <a class="methodology" href="https://github.com/aishichandra/Ohio-Library-final">Methodology</a>
+          </div>
+        </article>
+        <a class="research-card" href="https://aishichandra.github.io/Slang_NYT_XWord/">
+          <span class="research-image"><img src="assets/SVG/Asset%203.svg" alt="" loading="lazy" decoding="async"></span>
+          <span class="research-title">From PHAT to DEADASS</span>
+          <span class="research-description">Does the New York Times crossword’s idea of modern language actually keep up with the way people speak? I collected crossword clues from XWordInfo to find out.</span>
+        </a>
+        <a class="research-card" href="https://aishichandra.github.io/mapping/">
+          <span class="research-image"><img src="assets/thumb-bike-map.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="research-title">Fear and Luminescence on a New York Bike Trail</span>
+          <span class="research-description">My morning bike ride along the Hudson Waterfront Greenway felt very different after dark. I documented one night-time commute to explore how lighting changed my experience of the route.</span>
+        </a>
+        <a class="research-card" id="kolam" href="https://aishichandra.github.io/make_a_kolam/">
+          <span class="research-image"><img src="assets/playground/kolam-homevideo.jpg" alt="A hand holding a lit lamp" loading="lazy" decoding="async"></span>
+          <span class="research-title">Kolam: a home video</span>
+          <span class="research-description">I follow my <em>paati</em> around as she performs her morning ritual of drawing a <em>kolam</em> in front of her home.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="category" id="side-quests" aria-labelledby="side-quests-title">
+      <h2 id="side-quests-title" hidden>side quests</h2>
+      <section class="collection" id="photos" aria-labelledby="photos-title">
+        <h2 id="photos-title" hidden>photos</h2>
+        <div class="photo-gallery">
+          <img src="portfolio-v2/media/photos/1-DSC_0435.jpg" alt="Blue and purple wildflowers against a pale sky" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/2-DSC_2972.jpg" alt="Kayakers seen through a spray of water" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/3-DSC_2844.jpg" alt="Upside-down wine glasses catching the light" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/4-DSC_0450.jpg" alt="Pedestrians with umbrellas framed by a brick arch" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/5-DSC_2593.jpg" alt="Winding road through a foggy hillside" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/6-DSC_0081.jpg" alt="People looking out over a harbor" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/7-DSC_0108.jpg" alt="Blue tram on a tree-lined city street" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/8-DSC_3384.jpg" alt="Peacock with its tail spread beneath pink flowers" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/9-DSC_3316.jpg" alt="Person crossing sunlit ground between tree shadows" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/1-DSC_2597.jpg" alt="Overhead view of a red car beside a flowering tree" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/2-DSC_1029.jpg" alt="Window light falling across a kitchen sink" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/3-DSC_3389.jpg" alt="Close-up of iridescent peacock feathers" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/237f264a5a5f4364f39f8adde8a4793a.jpeg" alt="Hazy valley with cacti in the foreground" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/DSC_0326.jpg" alt="Curving road beside a mountain-lined bay" width="2346" height="3518" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/504090386_17844511656513532_7457350156508048387_n.jpg" alt="Swan beside a cygnet" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/504349618_17844099792513532_6298477464723282751_n.jpg" alt="Sunset reflected in water" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/504436093_17844103005513532_4386099356488856944_n.jpg" alt="Person under an umbrella beside a pond" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/504439885_17844100479513532_4585120770315881566_n.jpg" alt="Cruise ships beside an island" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/504468024_17844101814513532_3557065007669264558_n.jpg" alt="Hand under rippling water" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/505741804_17844719724513532_9212504956018449085_n.jpg" alt="Red telephone booth against snowy mountains" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/539389036_17854896657513532_3597745122176860702_n.jpg" alt="Woman leaning on a windowsill" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/541220992_17855531313513532_777164867588099808_n.jpg" alt="Heron among bare branches" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/630162829_17875110306513532_196185641441253964_n.jpg" alt="Silhouette entering a stone gallery" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/670126722_17884801041513532_6129049747480012247_n.jpg" alt="Warm light through a dark doorway" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/671174026_17884800960513532_4292766305373988689_n.jpg" alt="Stone buildings with shutters along a narrow street" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/DSC_2258.jpg" alt="Woman in a sun hat below a hot-air balloon" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/01-red-window-and-roses.jpg" alt="Red-framed window and pink roses against a green wall" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/02-books-in-the-window.jpg" alt="Books stacked inside a white window on a yellow wall" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/03-cyclist-at-number-44.jpg" alt="Cyclist passing a rose-covered window and the door at number 44" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/04-doorway-and-roses.jpg" alt="Red roses beside a black door beneath a brick arch" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/05-street-and-passing-figure.jpg" alt="A passerby crossing the foreground of a city street" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/06-shared-umbrella.jpg" alt="Two people sharing an umbrella beside a dark doorway" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/07-runner-on-the-bridge.jpg" alt="Runner crossing a bridge toward hillside houses" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/08-pink-in-the-sunlight.jpg" alt="Woman in pink on outdoor exercise equipment in dappled light" loading="lazy" decoding="async">
+        </div>
+        <div class="album-controls" hidden>
+          <button type="button" aria-label="Previous spread">←</button>
+          <output aria-label="Photo position"></output>
+          <button type="button" aria-label="Next spread">→</button>
+        </div>
+      </section>
+      <section class="collection" id="golu" aria-labelledby="golu-title">
+        <h2 id="golu-title" hidden>tiny golu</h2>
+        <div id="golu-overview">
+          <p class="playground-intro">We celebrate a festival called Navratri with a tradition called <a href="https://en.wikipedia.org/wiki/Golu_%28festival%29">Golu</a>, where we display dolls of characters from mythology and history on tiered platforms. Every year, I create new pieces for my Golu, retelling familiar stories through different mediums.</p>
+          <div class="playground-grid playground-grid--compact playground-grid--golu">
+            <article class="playground-card playground-card--image">
+              <a href="https://aishichandra.github.io/golu2023/" class="playground-card-link-wrap" target="_blank" rel="noopener noreferrer">
+                <div class="playground-card-image">
+                  <img src="assets/playground/golu/Tiny%20Golu%202023.gif" alt="2023: Wooden Pegs">
+                </div>
+                <div class="playground-card-body">
+                  <h3 class="playground-card-title">2023: miniature golu</h3>
+                </div>
+              </a>
+            </article>
+            <article class="playground-card playground-card--image">
+              <a href="#golu-2024" class="playground-card-link-wrap">
+                <div class="playground-card-image playground-card-image--top">
+                  <img src="assets/playground/golu/2024/hanuman.gif" alt="2024: Automata Mechanisms">
+                </div>
+                <div class="playground-card-body">
+                  <h3 class="playground-card-title">2024: automata mechanisms</h3>
+                </div>
+              </a>
+            </article>
+            <article class="playground-card playground-card--image">
+              <a href="#golu-2026" class="playground-card-link-wrap">
+                <div class="playground-card-image">
+                  <img src="assets/playground/golu/2026/card-highlight.png" style="object-position: center 59%" alt="Both armies of sculpted clay pieces facing each other across the Ramayana chess board" loading="lazy">
+                </div>
+                <div class="playground-card-body">
+                  <h3 class="playground-card-title">2026: clay sculptures</h3>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+        <section id="golu-2023" class="golu-year" hidden>
         <header class="section-header">
-          <h2 class="section-title section-title--reporting">Other projects</h2>
+          <h2 class="section-title">2023: Wooden Pegs</h2>
         </header>
-        <div id="selected-work-grid" class="grid" aria-live="polite">
-          <!-- First card in HTML for fast LCP on mobile (rest filled by scripts/projects.js) -->
-          <div class="grid-item">
-            <div class="grid-block">
-              <a class="grid-thumb" href="https://www.theexamination.org/articles/red-bull-alcohol-research-methodology" target="_blank" rel="noopener">
-                <img src="assets/thumb-red-bull.jpg" alt="Illustration for The Examination’s investigation into Red Bull’s ties to energy drink research" fetchpriority="high" decoding="async" width="960" height="540">
-              </a>
-              <div class="grid-block-text">
-                <p class="grid-item-date">July 2026</p>
-                <h3 class="grid-item-title">
-                  <a href="https://www.theexamination.org/articles/red-bull-alcohol-research-methodology" target="_blank" rel="noopener">How AI helped us uncover Red Bull’s influence on energy drink research</a>
-                </h3>
-                <p class="grid-item-desc">We used an LLM to map financial ties between energy drink companies and researchers for The Examination. We verified the extracted disclosures and built a network graph to help reporters find leads.</p>
-              </div>
-            </div>
+        <div class="greece-gallery greece-gallery--single">
+          <div class="greece-gallery-col">
+            <div class="greece-gallery-item"><img loading="lazy" src="assets/playground/golu/2023/Tiny%20Golu%202023.png" alt="Tiny Golu 2023"></div>
           </div>
-
-          <div id="classwork-first" class="grid-item">
-            <div class="grid-block">
-              <a href="https://aishichandra.github.io/Ohio-Library-final/" target="_blank" rel="noopener" class="grid-thumb">
-                <img src="assets/SVG/Asset%204.svg" alt="Balancing the books – equitable library funding in Ohio" width="960" height="540">
-              </a>
-              <div class="grid-block-text">
-                <p class="grid-item-date">July 2023</p>
-                <h3 class="grid-item-title">
-                  <a href="https://aishichandra.github.io/Ohio-Library-final/" target="_blank" rel="noopener">Balancing the Books</a>
-                </h3>
-                <p class="grid-item-desc">Ohio’s library funding system was designed to distribute resources more equitably across counties. I examined how that model changed as libraries increasingly turned to local levies, and what the shift meant for communities with different property-tax bases.</p>
-
-                <p class="talk-links">
-                  <a class="talk-link methodology-link" href="https://github.com/aishichandra/Ohio-Library-final" target="_blank" rel="noopener">Methodology</a>
-                </p>
-                <!-- -->
-              </div>
-              </div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-block">
-              <a class="grid-thumb" href="https://aishichandra.github.io/Slang_NYT_XWord/" target="_blank" rel="noopener">
-                <img src="assets/SVG/Asset%203.svg" alt="Slang in the NYT crossword" width="960" height="540">
-              </a>
-              <div class="grid-block-text">
-                <p class="grid-item-date">July 2022</p>
-                <h3 class="grid-item-title">
-                  <a href="https://aishichandra.github.io/Slang_NYT_XWord/" target="_blank" rel="noopener">From PHAT to DEADASS</a>
-                </h3>
-                <p class="grid-item-desc">Does the New York Times crossword’s idea of modern language actually keep up with the way people speak? I collected crossword clues from XWordInfo to find out.</p>
-                <!-- -->
-              </div>
-              </div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-block">
-              <a class="grid-thumb bike-trail-image" href="https://aishichandra.github.io/mapping/" target="_blank" rel="noopener">
-                <img src="assets/thumb-bike-map.jpg" alt="Map highlighting the Hudson Greenway bike route along Manhattan" loading="lazy" decoding="async">
-              </a>
-              <div class="grid-block-text">
-                <p class="grid-item-date">August 2022</p>
-                <h3 class="grid-item-title"><a href="https://aishichandra.github.io/mapping/" target="_blank" rel="noopener">Fear and Luminescence on a New York Bike Trail</a></h3>
-                <p class="grid-item-desc">My morning bike ride along the Hudson Waterfront Greenway felt very different after dark. I documented one night-time commute to explore how lighting changed my experience of the route.</p>
-              </div>
+        </div>
+        <div class="golu-row">
+          <div class="greece-gallery-item"><img loading="lazy" src="assets/playground/golu/2023/Tiny%20Golu%202023%20(1).webp" alt="Tiny Golu 2023"></div>
+          <div class="greece-gallery-item"><img loading="lazy" src="assets/playground/golu/2023/Tiny%20Golu%202023%20(2).webp" alt="Tiny Golu 2023"></div>
+          <div class="greece-gallery-item"><img loading="lazy" src="assets/playground/golu/2023/Tiny%20Golu%202023%20(3).webp" alt="Tiny Golu 2023"></div>
+        </div>
+        <div class="golu-row">
+          <div class="greece-gallery-item"><img loading="lazy" src="assets/playground/golu/2023/Tiny%20Golu%202023%20(4).webp" alt="Tiny Golu 2023"></div>
+          <div class="greece-gallery-item"><img loading="lazy" src="assets/playground/golu/2023/Tiny%20Golu%202023%20(5).webp" alt="Tiny Golu 2023"></div>
+          <div class="greece-gallery-item"><img loading="lazy" src="assets/playground/golu/2023/Tiny%20Golu%202023%20(6).webp" alt="Tiny Golu 2023"></div>
+        </div>
+        </section>
+        <section id="golu-2024" class="golu-year" hidden>
+        <header class="section-header">
+          <h2 class="section-title">2024: Automata Mechanisms</h2>
+        </header>
+        <h3 class="playground-gallery-desc">2026 polymer clay remake</h3>
+        <p class="playground-gallery-desc">I first made these automata with paper for my 2024 Golu. In 2026, I remade the pieces with polymer clay. The set shows three scenes from the Ramayana: Guhan helping Rama, Sita, and Lakshmana cross the Ganga by boat, Jatayu trying to rescue Sita from Ravana, and Hanuman carrying the mountaintop where the Sangeevini herb grows.</p>
+        <div class="greece-gallery greece-gallery--single">
+          <div class="greece-gallery-col">
+            <div class="greece-gallery-item golu-video-wrap">
+              <video src="portfolio-v2/media/golu/clay-automata.mp4" poster="portfolio-v2/media/golu/clay-automata.jpg" controls playsinline preload="none" loop aria-label="Finished 2026 polymer clay automata"></video>
             </div>
           </div>
         </div>
-      </section>
-
-      <section class="section">
+        <h4 class="playground-gallery-desc playground-gallery-desc--spaced">Work in progress</h4>
+        <div class="golu-row">
+          <figure class="greece-gallery-item golu-project-captioned">
+            <img src="assets/playground/golu/2024/automata-2026-hanuman.jpg" alt="Clay Hanuman carrying a mountain on a wire mechanism with a cork base" loading="lazy">
+          </figure>
+          <figure class="greece-gallery-item golu-project-captioned">
+            <img src="assets/playground/golu/2024/automata-2026-boat.jpg" alt="Four clay figures in a boat with the cork mechanism visible" loading="lazy">
+          </figure>
+          <figure class="greece-gallery-item golu-project-captioned">
+            <img src="assets/playground/golu/2024/automata-2026-jatayu.jpg" alt="Clay Jatayu with its wire mechanism exposed, beside Ravana and Sita" loading="lazy">
+          </figure>
+        </div>
+        <h3 class="playground-gallery-desc playground-gallery-desc--spaced">Original paper automata, 2024</h3>
+        <div class="greece-gallery greece-gallery--single">
+          <div class="greece-gallery-col">
+            <div class="greece-gallery-item golu-video-wrap">
+              <video src="portfolio-v2/media/golu/paper-automata.mp4" poster="portfolio-v2/media/golu/paper-automata.jpg" controls playsinline preload="none" loop aria-label="Original paper automata"></video>
+            </div>
+          </div>
+        </div>
+        </section>
+        <section id="golu-2026" class="golu-year" aria-labelledby="golu-2026-title" hidden>
         <header class="section-header">
-          <h2 class="section-title section-title--speaking">Speaking &amp; presentations</h2>
+          <h2 id="golu-2026-title" class="section-title">2026: Ramayana Chess Board</h2>
         </header>
-        <div id="speaking-content"><!-- Loaded from data/speaking.json --></div>
+        <img class="chessboard-splash" src="assets/playground/golu/2026/final-front.jpg" width="1600" height="1200" alt="Two armies of sculpted chess pieces face each other across a blue board and stone bridge" loading="lazy">
+        <div class="golu-row finished-pair">
+          <figure>
+            <video src="assets/playground/golu/2026/finished-chess-board.mp4" poster="portfolio-v2/media/golu/chess-board.jpg" controls playsinline preload="none" aria-label="Finished Ramayana chess board"></video>
+          </figure>
+          <figure>
+            <img src="assets/playground/golu/2026/final-board.jpg" width="1500" height="2000" alt="Overhead view of the finished Ramayana chess board" decoding="async">
+          </figure>
+        </div>
+        </section>
       </section>
 
-    </main>
+      <section class="collection" id="illustrations" aria-labelledby="illustrations-title">
+        <h2 id="illustrations-title" hidden>illustrations</h2>
+        <div class="illustration-gallery" role="region" aria-label="Scenes from Greece drawings">
+          <img src="assets/playground/greece/athlete.png" alt="Illustration of an athlete" loading="lazy" decoding="async">
+          <img src="assets/playground/greece/winner.png" alt="Illustration of a winner" loading="lazy" decoding="async">
+          <img src="assets/playground/greece/guide.png" alt="Illustration of a guide" loading="lazy" decoding="async">
+          <img src="assets/playground/greece/runner.png" alt="Illustration of a runner" loading="lazy" decoding="async">
+          <img src="assets/playground/greece/mother.png" alt="Illustration of a mother" loading="lazy" decoding="async">
+          <img src="assets/playground/greece/guard.png" alt="Illustration of a guard" loading="lazy" decoding="async">
+          <img src="assets/playground/greece/shopkeeper.png" alt="Illustration of a shopkeeper" loading="lazy" decoding="async">
+          <img src="assets/playground/greece/priest.png" alt="Illustration of a priest" loading="lazy" decoding="async">
+          <img src="assets/playground/greece/instrument.png" alt="Illustration of an instrument" loading="lazy" decoding="async">
+        </div>
+      </section>
 
-    <footer class="footer">
-      <hr class="footer-rule">
-      <p class="footer-aside"><span class="footer-aside-label">things I make for fun →</span><a href="playground.html">side quests</a></p>
-      <p class="footer-copy">© 2026</p>
-    </footer>
-  </div>
-  <script src="scripts/projects.js?v=70" defer></script>
+
+
+      <section class="collection" id="origami" aria-labelledby="origami-title">
+        <h3 id="origami-title" hidden>origami</h3>
+        <div class="origami-gallery" role="region" aria-label="Origami gallery">
+          <img src="assets/playground/origami/07EBE308-9109-47F2-B78C-ABE912E9C7AF.GIF" alt="Origami">
+          <img src="assets/playground/origami/MP4%20to%20GIF%20converter.gif" alt="Origami">
+          <img class="top-crop" src="assets/playground/origami/IMG_2506.GIF" alt="Origami">
+          <img src="assets/playground/origami/Image%202497.jpg" alt="Origami">
+          <img src="assets/playground/origami/IMG%202502.jpg" alt="Origami">
+        </div>
+      </section>
+    </section>
+    <section class="category" id="speaking" aria-labelledby="speaking-title">
+      <h2 id="speaking-title" class="section-title">speaking and presentations</h2>
+      <ul class="talk-list">
+        <li>
+          <time datetime="2026-10">October 2026</time>
+          <h3><a href="https://www.cj2026.northwestern.edu/schedule/">How LLMs perform in breaking news scenarios.</a></h3>
+          <small>Computation + Journalism Symposium</small>
+          <p>We presented our research setup and initial observations from an ongoing study of how LLMs respond to breaking news.</p>
+          <a href="assets/cj-2026-slides.pdf">Slides</a>
+        </li>
+        <li>
+          <time datetime="2026-03">March 2026</time>
+          <h3><a href="https://github.com/TowCenter/llm-text-embeddings">Clustering and mapping text data</a></h3>
+          <small>NICAR</small>
+          <p>Hands-on session using large language model text embeddings to cluster and map NICAR conference sessions, and how reporters can adapt the workflow for their own text datasets.</p>
+          <a href="assets/nicar-2026-semantic-maps-tipsheet.pdf">Slides</a>
+        </li>
+        <li>
+          <time datetime="2026-02">Feb 2026</time>
+          <h3><a href="https://www.youtube.com/watch?v=MsH_5rzTDb8">Search and News</a></h3>
+          <small>Tow Center for Digital Journalism</small>
+          <p>Panel on how AI search and chatbots are changing how people find news, what that means for traffic and attribution, and how journalists should respond.</p>
+          <a href="https://www.cjr.org/tow_center/ai-versus-accuracy-willing-trade-off-northwester-gain-cnti-studies.php">Session write-up</a>
+        </li>
+        <li>
+          <time datetime="2025-09">Sept 2025</time>
+          <h3><a href="https://ona25.journalists.org/schedule/">Navigating the shift to generative search</a></h3>
+          <small>Online News Association (ONA)</small>
+          <p>With the rise of AI-driven search tools, news publishers face fundamentally changed models of distribution, attribution, and engagement. This session with Columbia&#x27;s Tow Center shares research on critical vulnerabilities in generative search technologies and discusses how publishers and journalists can monitor and control how their content is being used.</p>
+          <a href="assets/ona-2025-generative-search-tipsheet.pdf">Slides</a>
+        </li>
+        <li>
+          <time datetime="2025-05">May 2025</time>
+          <h3><a href="https://sparcopen.org/our-work/webinar-recordings/">OA, Attribution, and Addressing Faculty AI Concerns</a></h3>
+          <small>SPARC</small>
+          <p>Webcast for librarians and faculty on how open access and attribution work in the age of AI tools, and how to address common concerns about reuse of scholarship.</p>
+        </li>
+        <li>
+          <time datetime="2025-05">May 2025</time>
+          <h3><a href="https://aapor.confex.com/aapor/2025/meetingapp.cgi/Paper/4079">Can LLMs Extract Transparency Metrics from Text Descriptions of Polling Methods</a></h3>
+          <small>American Association for Public Opinion Research (AAPOR)</small>
+          <p>Research presentation on whether large language models can reliably extract methodological transparency metrics from poll descriptions at scale.</p>
+          <a href="assets/aapor-2025-slides.pdf">Slides</a>
+        </li>
+        <li>
+          <time datetime="2024-10">Oct 2024</time>
+          <h3><a href="https://idi.provost.northeastern.edu/event-directory/the-2024-computation-journalism-symposium-panels/">Using Large Language Models to Help Newsrooms Aggregate Polls For the 2024 Election</a></h3>
+          <small>Computation + Journalism Symposium</small>
+          <p>Talk on PollFinder.ai, a tool that uses LLMs to help newsrooms find, standardize, and track election polling across outlets.</p>
+        </li>
+        <li>
+          <time datetime="2024-09">Sept 2024</time>
+          <h3><a href="https://www.eventbrite.com/e/ai-and-the-newsroom-navigating-whats-next-tickets-1008567040167">Editing AI-powered Journalism</a></h3>
+          <small>Tow Center for Digital Journalism</small>
+          <p>Panel discussion with editors on how AI is being used in newsrooms today, what&#x27;s worked, and what they&#x27;ve learned about editing AI-assisted journalism.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const extraProjects = [...document.querySelectorAll('#news-research-projects .research-card')].slice(3);
+    const moreResearch = document.querySelector('button.more-research');
+    const cjrArchive = document.getElementById('cjr-archive');
+    for (const project of extraProjects) project.hidden = true;
+    moreResearch.hidden = extraProjects.length === 0;
+    cjrArchive.hidden = !moreResearch.hidden;
+    moreResearch.addEventListener('click', () => {
+      const nextProjects = extraProjects.splice(0, 3);
+      for (const project of nextProjects) project.hidden = false;
+      nextProjects[0]?.focus();
+      moreResearch.hidden = extraProjects.length === 0;
+      cjrArchive.hidden = !moreResearch.hidden;
+    });
+
+    const topics = document.querySelectorAll('.category');
+    const siteHeader = document.querySelector('.site-header');
+    const siteTitle = siteHeader.querySelector('h1');
+    const intro = document.querySelector('.intro');
+    const mainLinks = [...siteHeader.querySelectorAll('nav a')];
+    const collections = document.querySelectorAll('.collection');
+    const aiSection = document.getElementById('ai-and-the-news');
+    const toolsHeading = document.getElementById('ai-for-news');
+
+    function updateNavigation() {
+      const selected = [...topics].find(topic => !topic.hidden);
+      const collection = selected?.querySelector('.collection:not([hidden])');
+      const activeIds = [selected?.id, collection?.id];
+      if (selected === aiSection) {
+        const atTools = toolsHeading.getBoundingClientRect().top < innerHeight * .3 ||
+          window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+        activeIds.push(atTools ? 'ai-for-news' : 'research-title');
+      }
+      for (const link of mainLinks) {
+        if (activeIds.includes(link.hash.slice(1))) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    function showTopic() {
+      const id = location.hash.slice(1);
+      const target = document.getElementById(['kitchen-sink', 'side-quests'].includes(id) ? 'photos' : id);
+      const selected = target?.closest('.category');
+      const collection = target?.closest('.collection');
+      const year = target?.closest('.golu-year');
+      document.getElementById('golu-overview').hidden = Boolean(year);
+      for (const page of document.querySelectorAll('.golu-year')) {
+        page.hidden = page !== year;
+        if (page.hidden) page.querySelectorAll('video').forEach(video => video.pause());
+      }
+      for (const topic of topics) topic.hidden = topic !== selected;
+      for (const item of collections) item.hidden = item !== collection;
+      document.getElementById('ai-menu').hidden = selected !== aiSection;
+      document.getElementById('side-quests-menu').hidden = !collection;
+      intro.hidden = Boolean(selected);
+      (selected ? siteHeader : intro).prepend(siteTitle);
+      if (target && selected && target !== selected && target !== collection && target !== year) target.scrollIntoView();
+      else window.scrollTo(0, 0);
+      updateNavigation();
+    }
+    let pageTransition;
+    const sectionPages = [...topics].flatMap(topic => {
+      const pages = [...topic.querySelectorAll('.collection')];
+      return pages.length ? pages : [topic];
+    });
+    const pageOrder = [intro, ...sectionPages];
+    function transitionPage(direction) {
+      const index = pageOrder.findIndex(page => !page.closest('[hidden]'));
+      const next = pageOrder[(index + direction + pageOrder.length) % pageOrder.length];
+      const from = location.href;
+      function navigate() {
+        if (location.href !== from) return;
+        window.scrollTo(0, 0);
+        const url = new URL(from);
+        url.hash = next.id;
+        history.pushState(null, '', url);
+        showTopic();
+        if (direction < 0 && next !== intro) window.scrollTo(0, document.scrollingElement.scrollHeight);
+      }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        navigate();
+      } else if (document.startViewTransition) {
+        document.documentElement.classList.add('page-handoff');
+        pageTransition = document.startViewTransition(navigate);
+        pageTransition.finished.finally(() => {
+          document.documentElement.classList.remove('page-handoff');
+          pageTransition = null;
+        });
+      } else {
+        navigate();
+        next.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: 320, easing: 'ease-in-out' }
+        );
+      }
+    }
+    function atPageEdge(direction) {
+      if (pageTransition) return false;
+      if (direction < 0) return scrollY <= 2;
+      if (!intro.hidden) return intro.parentElement.getBoundingClientRect().bottom <= innerHeight + 1;
+      return Math.ceil(scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 2;
+    }
+    let lastWheel = -Infinity;
+    let wheelDirection = 0;
+    let wheelStartedAtEdge = false;
+    let wheelDistance = 0;
+    let consumingWheel = false;
+    window.addEventListener('wheel', event => {
+      if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      const now = performance.now();
+      const direction = Math.sign(event.deltaY);
+      if (!direction) return;
+      if (now - lastWheel > (consumingWheel ? 450 : 160) || direction !== wheelDirection) {
+        wheelStartedAtEdge = atPageEdge(direction);
+        wheelDistance = 0;
+        consumingWheel = false;
+      }
+      lastWheel = now;
+      wheelDirection = direction;
+      if (!consumingWheel && (!wheelStartedAtEdge || !atPageEdge(direction))) return;
+      event.preventDefault();
+      if (consumingWheel) return;
+      wheelDistance += Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+      if (wheelDistance >= (intro.hidden ? 64 : 10)) {
+        consumingWheel = true;
+        transitionPage(direction);
+      }
+    }, { passive: false });
+
+    let swipeStart;
+    window.addEventListener('touchstart', event => {
+      const touch = event.touches[0];
+      swipeStart = event.touches.length === 1 && !pageTransition
+        ? { x: touch.screenX, y: touch.screenY, top: atPageEdge(-1), bottom: atPageEdge(1) }
+        : null;
+    }, { passive: true });
+    window.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
+    window.addEventListener('touchend', event => {
+      const start = swipeStart;
+      swipeStart = null;
+      if (!start || event.touches.length) return;
+      const end = event.changedTouches[0];
+      const up = start.y - end.screenY;
+      const direction = Math.sign(up);
+      const startedAtEdge = direction > 0 ? start.bottom : start.top;
+      if (startedAtEdge && atPageEdge(direction) && Math.abs(up) > (intro.hidden ? 56 : 24) &&
+          Math.abs(up) > Math.abs(end.screenX - start.x)) {
+        transitionPage(direction);
+      }
+    }, { passive: true });
+    window.addEventListener('keydown', event => {
+      if (event.repeat || event.target.closest('input, textarea, select, button, video, [contenteditable="true"]')) return;
+      const direction = { ArrowDown: 1, PageDown: 1, ' ': event.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[event.key];
+      if (!direction || !atPageEdge(direction) || event.defaultPrevented || event.altKey || event.metaKey ||
+          event.ctrlKey || (event.shiftKey && event.key !== ' ')) return;
+      event.preventDefault();
+      transitionPage(direction);
+    });
+    window.addEventListener('scroll', updateNavigation, { passive: true });
+    window.addEventListener('resize', updateNavigation);
+    window.addEventListener('hashchange', () => {
+      consumingWheel = false;
+      lastWheel = -Infinity;
+      wheelDistance = 0;
+      pageTransition?.skipTransition();
+      showTopic();
+    });
+    showTopic();
+
+    async function initializeAlbum() {
+      const gallery = document.querySelector('.photo-gallery');
+      const photos = [...gallery.querySelectorAll('img')];
+      const orderKey = 'portfolio-v2-photo-order';
+      const photoPath = photo => photo.dataset.albumId || photo.getAttribute('src');
+      const photosByPath = new Map(photos.map(photo => [photoPath(photo), photo]));
+      const controls = document.querySelector('.album-controls');
+      const [previous, next] = controls.querySelectorAll('button');
+      const layoutKey = 'portfolio-v2-photo-spreads';
+      function uploadedImage(record) {
+        const photo = new Image();
+        photo.dataset.albumId = record.id;
+        photo.alt = record.file.name;
+        photo.src = URL.createObjectURL(record.file);
+        return photo;
+      }
+      try {
+        const library = await new Promise((resolve, reject) => {
+          const request = indexedDB.open('portfolio-v2-album', 1);
+          request.onupgradeneeded = () => request.result.createObjectStore('photos', {keyPath: 'id'});
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        const records = await new Promise((resolve, reject) => {
+          const request = library.transaction('photos').objectStore('photos').getAll();
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        library.close();
+        for (const record of records) {
+          if (record.file) photosByPath.set(record.id, uploadedImage(record));
+          else {
+            photosByPath.get(record.id)?.remove();
+            photosByPath.delete(record.id);
+          }
+        }
+      } catch { /* Fall back to the built-in photos when browser storage is unavailable. */ }
+      let order = [...photosByPath.values()];
+      let breaks = order.map((_, index) => index % 2 === 0);
+      let selected = 0;
+      try {
+        const saved = JSON.parse(localStorage.getItem(orderKey));
+        if (Array.isArray(saved)) {
+          order = [...new Set([...saved.map(path => photosByPath.get(path)).filter(Boolean), ...order])];
+        }
+        const layout = JSON.parse(localStorage.getItem(layoutKey));
+        if (Array.isArray(layout)) {
+          breaks = breaks.map((fallback, i) => typeof layout[i] === 'boolean' ? layout[i] : fallback);
+          breaks[0] = true;
+        }
+      } catch { /* Use the default album when storage is unavailable. */ }
+
+      function spreadBounds(index = selected) {
+        let start = index;
+        while (start > 0 && !breaks[start]) start--;
+        const nextStart = breaks.indexOf(true, start + 1);
+        return [start, nextStart === -1 ? order.length : nextStart];
+      }
+
+      function sizeSpread() {
+        if (gallery.dataset.count === '3') {
+          const [start, end] = spreadBounds();
+          const spread = order.slice(start, end);
+          if (spread.every(photo => photo.naturalHeight)) {
+            const total = spread.reduce((sum, photo) => sum + photo.naturalWidth / photo.naturalHeight, 0);
+            gallery.style.setProperty('--combined-ratio', total);
+          }
+          return;
+        }
+        if (gallery.dataset.count !== '4') return;
+        const [start] = spreadBounds();
+        // At equal widths the two heights are proportional to their intrinsic height/width.
+        const upper = order[start + 2];
+        const lower = order[start + 3];
+        if (!upper.naturalWidth || !lower.naturalWidth) return;
+        const heightRatio = (upper.naturalHeight / upper.naturalWidth) / (lower.naturalHeight / lower.naturalWidth);
+        gallery.style.setProperty('--upper-height', heightRatio + 'fr');
+      }
+      gallery.addEventListener('load', sizeSpread, true);
+
+      function render() {
+        const [start, end] = spreadBounds();
+        controls.hidden = !order.length;
+        order.forEach((photo, i) => { photo.hidden = i < start || i >= end; });
+        gallery.classList.toggle('is-pair', end - start === 2);
+        gallery.dataset.count = end - start;
+        sizeSpread();
+        gallery.style.setProperty('--spread-columns', Math.min(end - start, 3));
+        previous.disabled = start === 0;
+        next.disabled = end === order.length;
+        controls.querySelector('output').value = (end === start + 1 ? end : `${start + 1}–${end}`) + ' / ' + order.length;
+      }
+
+      previous.addEventListener('click', () => { selected = spreadBounds()[0] - 1; render(); });
+      next.addEventListener('click', () => { selected = spreadBounds()[1]; render(); });
+      const photoSection = document.getElementById('photos');
+      document.addEventListener('keydown', event => {
+        const bounds = photoSection.getBoundingClientRect();
+        if (bounds.top > innerHeight / 2 || bounds.bottom < innerHeight / 2 || controls.hidden || event.defaultPrevented) return;
+        if (event.target.isContentEditable || event.target.closest?.('input, textarea, select')) return;
+        if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        (event.key === 'ArrowLeft' ? previous : next).click();
+      });
+      gallery.classList.add('is-album');
+      gallery.append(...order);
+      render();
+    }
+    initializeAlbum();
+
+  </script>
 </body>
 </html>
