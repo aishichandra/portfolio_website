@@ -83,9 +83,28 @@
     }
     @media (max-width: 32rem) {
       .home-layout:has(.intro:not([hidden])) {
-        grid-template-columns: 43% minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
         align-items: start;
       }
+    }
+    @media (max-width: 32rem) {
+      .home-layout .intro { grid-row: 1; }
+      .home-layout:has(.intro:not([hidden])) .garden-drawing { width: min(68%, 15rem); justify-self: center; }
+    }
+    #menu-toggle { display: none; }
+    @media (max-width: 44rem) {
+      .site-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; padding-block: .65rem; }
+      .site-header h1 { margin: 0; max-width: 12rem; }
+      #menu-toggle {
+        display: block; padding: .5rem .75rem; min-height: 44px;
+        font: 1rem var(--serif); color: var(--link); background: transparent;
+        border: 1px solid #9da996; border-radius: .4rem; cursor: pointer;
+      }
+      #menu-toggle[aria-expanded="false"] + nav { display: none; }
+      .site-header > nav { grid-column: 1 / -1; }
+      .site-header > nav > ul { flex-direction: column; gap: 0; padding-block: .5rem; }
+      .site-header > nav a { padding-block: .65rem; }
+      body:has(#menu-toggle[aria-expanded="true"]) #photos:not([hidden]) { min-height: 45svh; }
     }
     body:has(.intro:not([hidden])) {
       display: block;
@@ -375,7 +394,8 @@
 <body>
   <header class="site-header">
     <h1><a href="#"><img class="title-handwriting" src="portfolio-v2/media/aisvarya-handwriting.png" width="1250" height="274" alt="Hello! I’m Aisvarya"></a></h1>
-      <nav aria-label="Portfolio categories">
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="portfolio-nav">Menu</button>
+      <nav id="portfolio-nav" aria-label="Portfolio categories">
         <ul>
           <li><a href="#ai-and-the-news">ai + news</a>
             <ul id="ai-menu" class="collection-menu">
@@ -752,6 +772,16 @@
 
     const topics = document.querySelectorAll('.category');
     const siteHeader = document.querySelector('.site-header');
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuOpen = () => menuToggle.offsetWidth > 0 && menuToggle.getAttribute('aria-expanded') === 'true';
+    function closeMenu() { menuToggle.setAttribute('aria-expanded', 'false'); }
+    menuToggle.addEventListener('click', () => menuToggle.setAttribute('aria-expanded', String(!menuOpen())));
+    siteHeader.addEventListener('click', event => {
+      if (event.target.closest('a')) closeMenu();
+    });
+    siteHeader.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuOpen()) { closeMenu(); menuToggle.focus(); }
+    });
     const siteTitle = siteHeader.querySelector('h1');
     const intro = document.querySelector('.intro');
     const mainLinks = [...siteHeader.querySelectorAll('nav a')];
@@ -775,6 +805,7 @@
     }
 
     function showTopic() {
+      closeMenu();
       const id = location.hash.slice(1);
       const target = document.getElementById(['kitchen-sink', 'side-quests'].includes(id) ? 'photos' : id);
       const selected = target?.closest('.category');
@@ -832,7 +863,7 @@
       }
     }
     function atPageEdge(direction) {
-      if (pageTransition) return false;
+      if (pageTransition || menuOpen()) return false;
       if (direction < 0) return scrollY <= 2;
       if (!intro.hidden) return intro.parentElement.getBoundingClientRect().bottom <= innerHeight + 1;
       return Math.ceil(scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 2;
@@ -867,7 +898,7 @@
     let swipeStart;
     window.addEventListener('touchstart', event => {
       const touch = event.touches[0];
-      swipeStart = event.touches.length === 1 && !pageTransition
+      swipeStart = event.touches.length === 1 && !pageTransition && !event.target.closest('video, button, nav, input') && (window.visualViewport?.scale ?? 1) <= 1
         ? { x: touch.screenX, y: touch.screenY, top: atPageEdge(-1), bottom: atPageEdge(1) }
         : null;
     }, { passive: true });
