@@ -96,9 +96,31 @@
       .site-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; padding-block: .65rem; }
       .site-header h1 { margin: 0; max-width: 12rem; }
       #menu-toggle {
-        display: block; padding: .5rem .75rem; min-height: 44px;
-        font: 1rem var(--serif); color: var(--link); background: transparent;
-        border: 1px solid #9da996; border-radius: .4rem; cursor: pointer;
+        display: grid;
+        place-items: center;
+        position: relative;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      #menu-toggle::before, #menu-toggle::after {
+        content: "";
+        position: absolute;
+        width: 23px;
+        height: 2px;
+        border-radius: 1px;
+        background: currentColor;
+      }
+      #menu-toggle::before { transform: translateY(-4px); }
+      #menu-toggle::after { transform: translateY(4px); }
+      #menu-toggle[aria-expanded="true"]::before { transform: rotate(45deg); }
+      #menu-toggle[aria-expanded="true"]::after { transform: rotate(-45deg); }
+      @media (prefers-reduced-motion: no-preference) {
+        #menu-toggle::before, #menu-toggle::after { transition: transform 160ms ease; }
       }
       #menu-toggle[aria-expanded="false"] + nav { display: none; }
       .site-header > nav { grid-column: 1 / -1; }
@@ -394,7 +416,7 @@
 <body>
   <header class="site-header">
     <h1><a href="#"><img class="title-handwriting" src="portfolio-v2/media/aisvarya-handwriting.png" width="1250" height="274" alt="Hello! I’m Aisvarya"></a></h1>
-      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="portfolio-nav">Menu</button>
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="portfolio-nav" aria-label="Portfolio menu"></button>
       <nav id="portfolio-nav" aria-label="Portfolio categories">
         <ul>
           <li><a href="#ai-and-the-news">ai + news</a>
