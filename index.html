@@ -74,10 +74,9 @@
     }
     @media (max-width: 44rem) {
       body { display: block; }
-      .site-header { padding: var(--gutter) 0 .75rem; border-bottom: var(--margin-rule); }
+      .site-header { padding: var(--gutter) 0 .75rem; }
       .site-header h1 { max-width: 17rem; margin-bottom: .5rem; }
       .site-header nav { margin-top: 0; }
-      .site-header > nav > ul { flex-direction: row; }
       .site-header nav .collection-menu { flex-direction: column; }
       main { border: 0; padding: 1.5rem 0; }
     }
@@ -182,7 +181,6 @@
       }
       body:has(#photos:not([hidden])) main { padding-block: .5rem; min-height: 0; }
       #side-quests:has(#photos:not([hidden])), #photos:not([hidden]) { height: 100%; }
-      .site-header nav #side-quests-menu { flex-direction: row; flex-wrap: wrap; column-gap: .6rem; }
     }
     @media (min-width: 44.01rem) {
       .site-header { position: sticky; top: 0; align-self: start; max-height: 100dvh; overflow-y: auto; box-sizing: border-box; }
@@ -553,40 +551,46 @@
       <section class="collection" id="photos" aria-labelledby="photos-title">
         <h2 id="photos-title" hidden>photos</h2>
         <div class="photo-gallery">
-          <img src="portfolio-v2/media/photos/1-DSC_0435.jpg" alt="Blue and purple wildflowers against a pale sky" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/2-DSC_2972.jpg" alt="Kayakers seen through a spray of water" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/3-DSC_2844.jpg" alt="Upside-down wine glasses catching the light" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/4-DSC_0450.jpg" alt="Pedestrians with umbrellas framed by a brick arch" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/5-DSC_2593.jpg" alt="Winding road through a foggy hillside" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/6-DSC_0081.jpg" alt="People looking out over a harbor" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/7-DSC_0108.jpg" alt="Blue tram on a tree-lined city street" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/8-DSC_3384.jpg" alt="Peacock with its tail spread beneath pink flowers" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/9-DSC_3316.jpg" alt="Person crossing sunlit ground between tree shadows" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/1-DSC_2597.jpg" alt="Overhead view of a red car beside a flowering tree" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/2-DSC_1029.jpg" alt="Window light falling across a kitchen sink" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/3-DSC_3389.jpg" alt="Close-up of iridescent peacock feathers" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/237f264a5a5f4364f39f8adde8a4793a.jpeg" alt="Hazy valley with cacti in the foreground" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/539389036_17854896657513532_3597745122176860702_n.jpg" alt="Woman leaning on a windowsill" width="1440" height="1920" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/9-DSC_3316.jpg" alt="Person crossing sunlit ground between tree shadows" width="2109" height="3163" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/2-DSC_1029.jpg" alt="Window light falling across a kitchen sink" width="2852" height="4278" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/3-DSC_3389.jpg" alt="Close-up of iridescent peacock feathers" width="1657" height="2485" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/717496045_17893111836513532_987335347468387391_n.jpg" alt="Photograph 5" width="1920" height="2560" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/8-DSC_3384.jpg" alt="Peacock with its tail spread beneath pink flowers" width="3432" height="5148" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/541220992_17855531313513532_777164867588099808_n.jpg" alt="Heron among bare branches" width="1440" height="1919" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/541504691_17855531322513532_4386305069750357758_n.jpg" alt="Photograph 8" width="1440" height="1920" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/DSC_2258.jpg" alt="Woman in a sun hat below a hot-air balloon" width="3712" height="5568" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/607201054_17869306470513532_4878277780838313780_n.jpg" alt="Photograph 10" width="1440" height="1920" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/504439885_17844100479513532_4585120770315881566_n.jpg" alt="Cruise ships beside an island" width="2159" height="1440" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/05-street-and-passing-figure.jpg" alt="A passerby crossing the foreground of a city street" width="1082" height="1624" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/07-runner-on-the-bridge.jpg" alt="Runner crossing a bridge toward hillside houses" width="1170" height="1755" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/DSC_0357.jpg" alt="Photograph 14" width="1707" height="2560" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/2-DSC_2972.jpg" alt="Kayakers seen through a spray of water" width="4449" height="2966" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/DSC_2846.jpg" alt="Photograph 16" width="1706" height="2560" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/504349618_17844099792513532_6298477464723282751_n.jpg" alt="Sunset reflected in water" width="1112" height="1404" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/3-DSC_2844.jpg" alt="Upside-down wine glasses catching the light" width="3047" height="4570" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/7-DSC_0108.jpg" alt="Blue tram on a tree-lined city street" width="2011" height="3016" loading="lazy" decoding="async" data-spread-start>
           <img src="portfolio-v2/media/photos/DSC_0326.jpg" alt="Curving road beside a mountain-lined bay" width="2346" height="3518" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/504090386_17844511656513532_7457350156508048387_n.jpg" alt="Swan beside a cygnet" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/504349618_17844099792513532_6298477464723282751_n.jpg" alt="Sunset reflected in water" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/504436093_17844103005513532_4386099356488856944_n.jpg" alt="Person under an umbrella beside a pond" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/504439885_17844100479513532_4585120770315881566_n.jpg" alt="Cruise ships beside an island" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/504468024_17844101814513532_3557065007669264558_n.jpg" alt="Hand under rippling water" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/505741804_17844719724513532_9212504956018449085_n.jpg" alt="Red telephone booth against snowy mountains" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/539389036_17854896657513532_3597745122176860702_n.jpg" alt="Woman leaning on a windowsill" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/541220992_17855531313513532_777164867588099808_n.jpg" alt="Heron among bare branches" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/630162829_17875110306513532_196185641441253964_n.jpg" alt="Silhouette entering a stone gallery" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/670126722_17884801041513532_6129049747480012247_n.jpg" alt="Warm light through a dark doorway" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/671174026_17884800960513532_4292766305373988689_n.jpg" alt="Stone buildings with shutters along a narrow street" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/DSC_2258.jpg" alt="Woman in a sun hat below a hot-air balloon" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/01-red-window-and-roses.jpg" alt="Red-framed window and pink roses against a green wall" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/02-books-in-the-window.jpg" alt="Books stacked inside a white window on a yellow wall" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/03-cyclist-at-number-44.jpg" alt="Cyclist passing a rose-covered window and the door at number 44" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/04-doorway-and-roses.jpg" alt="Red roses beside a black door beneath a brick arch" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/05-street-and-passing-figure.jpg" alt="A passerby crossing the foreground of a city street" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/06-shared-umbrella.jpg" alt="Two people sharing an umbrella beside a dark doorway" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/07-runner-on-the-bridge.jpg" alt="Runner crossing a bridge toward hillside houses" loading="lazy" decoding="async">
-          <img src="portfolio-v2/media/photos/08-pink-in-the-sunlight.jpg" alt="Woman in pink on outdoor exercise equipment in dappled light" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/06-shared-umbrella.jpg" alt="Two people sharing an umbrella beside a dark doorway" width="1092" height="1648" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/504436093_17844103005513532_4386099356488856944_n.jpg" alt="Person under an umbrella beside a pond" width="1440" height="1818" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/4-DSC_0450.jpg" alt="Pedestrians with umbrellas framed by a brick arch" width="3521" height="5282" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/DSC_0057 (1) (1).jpg" alt="Photograph 24" width="1706" height="2560" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/504090386_17844511656513532_7457350156508048387_n.jpg" alt="Swan beside a cygnet" width="1440" height="1920" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/6-DSC_0081.jpg" alt="People looking out over a harbor" width="3713" height="5568" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/539449657_17854640520513532_8329391185212256706_n (1).jpg" alt="Photograph 27" width="587" height="734" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/504474663_17844101031513532_3414687775099656349_n.jpg" alt="Photograph 28" width="1440" height="1818" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/630162829_17875110306513532_196185641441253964_n.jpg" alt="Silhouette entering a stone gallery" width="1440" height="1920" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/631687348_17875110351513532_388085333466559140_n.jpg" alt="Photograph 30" width="1440" height="1920" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/DSC_3059.jpg" alt="Photograph 31" width="1707" height="2560" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/1-DSC_0435.jpg" alt="Blue and purple wildflowers against a pale sky" width="5568" height="3712" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/499372237_17845310403513532_5403238034857816001_n.jpg" alt="Photograph 33" width="1170" height="2080" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/03-cyclist-at-number-44.jpg" alt="Cyclist passing a rose-covered window and the door at number 44" width="1170" height="1774" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/503484607_17845310382513532_2937220202107308734_n.jpg" alt="Photograph 35" width="1170" height="2080" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/670781245_17884800969513532_6057826796881229702_n.jpg" alt="Photograph 36" width="1440" height="1920" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/671174026_17884800960513532_4292766305373988689_n.jpg" alt="Stone buildings with shutters along a narrow street" width="1440" height="1920" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/670126722_17884801041513532_6129049747480012247_n.jpg" alt="Warm light through a dark doorway" width="1440" height="1920" loading="lazy" decoding="async" data-spread-start>
+          <img src="portfolio-v2/media/photos/504532345_17844102195513532_56135120481122888_n.jpg" alt="Photograph 39" width="1440" height="1818" loading="lazy" decoding="async">
+          <img src="portfolio-v2/media/photos/504434636_17844101952513532_912294881192847280_n.jpg" alt="Photograph 40" width="2158" height="1439" loading="lazy" decoding="async" data-spread-start>
         </div>
         <div class="album-controls" hidden>
           <button type="button" aria-label="Previous spread">←</button>
@@ -968,57 +972,13 @@
     });
     showTopic();
 
-    async function initializeAlbum() {
+    function initializeAlbum() {
       const gallery = document.querySelector('.photo-gallery');
-      const photos = [...gallery.querySelectorAll('img')];
-      const orderKey = 'portfolio-v2-photo-order';
-      const photoPath = photo => photo.dataset.albumId || photo.getAttribute('src').replace(/^portfolio-v2\//, '');
-      const photosByPath = new Map(photos.map(photo => [photoPath(photo), photo]));
+      const order = [...gallery.querySelectorAll('img')];
+      const breaks = order.map(photo => photo.hasAttribute('data-spread-start'));
       const controls = document.querySelector('.album-controls');
       const [previous, next] = controls.querySelectorAll('button');
-      const layoutKey = 'portfolio-v2-photo-spreads';
-      function uploadedImage(record) {
-        const photo = new Image();
-        photo.dataset.albumId = record.id;
-        photo.alt = record.file.name;
-        photo.src = URL.createObjectURL(record.file);
-        return photo;
-      }
-      try {
-        const library = await new Promise((resolve, reject) => {
-          const request = indexedDB.open('portfolio-v2-album', 1);
-          request.onupgradeneeded = () => request.result.createObjectStore('photos', {keyPath: 'id'});
-          request.onsuccess = () => resolve(request.result);
-          request.onerror = () => reject(request.error);
-        });
-        const records = await new Promise((resolve, reject) => {
-          const request = library.transaction('photos').objectStore('photos').getAll();
-          request.onsuccess = () => resolve(request.result);
-          request.onerror = () => reject(request.error);
-        });
-        library.close();
-        for (const record of records) {
-          if (record.file) photosByPath.set(record.id, uploadedImage(record));
-          else {
-            photosByPath.get(record.id)?.remove();
-            photosByPath.delete(record.id);
-          }
-        }
-      } catch { /* Fall back to the built-in photos when browser storage is unavailable. */ }
-      let order = [...photosByPath.values()];
-      let breaks = order.map((_, index) => index % 2 === 0);
       let selected = 0;
-      try {
-        const saved = JSON.parse(localStorage.getItem(orderKey));
-        if (Array.isArray(saved)) {
-          order = [...new Set([...saved.map(path => photosByPath.get(path.replace(/^portfolio-v2\//, ''))).filter(Boolean), ...order])];
-        }
-        const layout = JSON.parse(localStorage.getItem(layoutKey));
-        if (Array.isArray(layout)) {
-          breaks = breaks.map((fallback, i) => typeof layout[i] === 'boolean' ? layout[i] : fallback);
-          breaks[0] = true;
-        }
-      } catch { /* Use the default album when storage is unavailable. */ }
 
       const phoneAlbum = matchMedia('(max-width: 44rem)');
       function spreadBounds(index = selected) {
@@ -1094,7 +1054,6 @@
         }
       }, { passive: true });
       gallery.classList.add('is-album');
-      gallery.append(...order);
       render();
     }
     initializeAlbum();
