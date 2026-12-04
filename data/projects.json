@@ -49,7 +49,7 @@
       "url": "https://tow.cjr.org/ai-deals-lawsuits/",
       "image": "assets/thumb-ai-deals.gif",
       "imageAlt": "Animated chart of OpenAI’s lawsuits, deals, and grants involving news publishers",
-      "title": "AI Deals and Disputes Tracker",
+      "title": "AI Deals + Disputes Tracker",
       "links": [],
       "description": "The relationships between news publishers and AI companies can be hard to follow. A publisher can license content to one company, sue another, and receive grant funding from a third. We designed a tracker and created visualizations to help readers explore the various relationships between publishers and AI companies."
     }

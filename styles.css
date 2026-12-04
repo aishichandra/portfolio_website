@@ -1,4 +1,8 @@
+@import url("./fonts/big-bird.css");
+@import url("./fonts/plex-mono.css");
+
 /* Reset */
+em { font-style: normal; }
 button { text-align: center; }
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -27,9 +31,13 @@ button { text-align: center; }
   font-display: swap;
 }
 
+h1, h2, h3, h4, h5, h6, .nav {
+  font-family: "Big Bird", "Helvetica Neue", sans-serif;
+}
+
 body {
   margin: 0;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--body-font);
   font-size: 16px;
   line-height: 1.65;
   color: #0a0a0a;
@@ -157,7 +165,7 @@ a:hover {
 }
 
 .name {
-  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  font-family: "Big Bird", "Helvetica Neue", Helvetica, sans-serif;
   font-size: 1.75rem;
   font-weight: 500;
   margin: 0;
@@ -378,7 +386,7 @@ a:hover {
 }
 
 .section-title {
-  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  font-family: "Big Bird", "Helvetica Neue", Helvetica, sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -992,7 +1000,7 @@ a:hover {
 }
 
 .card-title {
-  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  font-family: "Big Bird", "Helvetica Neue", Helvetica, sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.35;
@@ -1869,7 +1877,6 @@ a:hover {
 }
 
 .section-title--knitting {
-  font-family: 'Caveat', "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 1.5rem;
   text-transform: none;
   letter-spacing: 0;
@@ -2991,16 +2998,17 @@ a:hover {
 }
 
 /* Quiet, consistent links with a clear hover and keyboard focus. */
+:root { --heading-green: #435e40; --link-blue: #36566d; }
 a[href] {
-  color: inherit !important;
+  color: var(--link-blue) !important;
   text-decoration: underline !important;
-  text-decoration-color: #b5b5b5 !important;
+  text-decoration-color: currentColor !important;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.23em;
   text-decoration-skip-ink: auto;
 }
 a[href]:hover {
-  text-decoration-color: #333 !important;
+  text-decoration-color: currentColor !important;
 }
 a[href]:focus-visible {
   outline: 2px solid #555;
@@ -3016,15 +3024,21 @@ a.header-icon {
 :is(a.grid-item, a.playground-card, a.playground-card-link-wrap)
 :is(.grid-item-title, .playground-card-title) {
   text-decoration: underline !important;
-  text-decoration-color: #b5b5b5 !important;
+  text-decoration-color: currentColor !important;
   text-underline-offset: 0.23em;
   text-decoration-thickness: 1px;
 }
 :is(a.grid-item, a.playground-card, a.playground-card-link-wrap):hover
 :is(.grid-item-title, .playground-card-title) {
-  text-decoration-color: #333 !important;
+  text-decoration-color: currentColor !important;
 }
 
 .footer a[href="playground.html"] {
   text-decoration: none !important;
+}
+
+:is(h1, h2, h3, h4, h5, h6),
+.playground-card .playground-card-title,
+:is(h1, h2, h3, h4, h5, h6) a[href] {
+  color: var(--heading-green) !important;
 }

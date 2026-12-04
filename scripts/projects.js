@@ -164,9 +164,9 @@
         return '<li class="talk-item"><div class="talk-date-col">' + escapeHtml(t.date) + '</div>' + mainBlock + '</li>';
       }).join('');
       html += '<details class="talk-more-details">' +
-        '<summary class="talk-see-more">More talks &amp; presentations</summary>' +
+        '<summary class="talk-see-more">More talks + presentations</summary>' +
         '<div class="talk-more"><ul class="talk-list">' + moreList + '</ul>' +
-        '<div class="talk-less-wrap"><button type="button" class="talk-see-less" aria-label="Show fewer talks and presentations">Fewer talks</button></div></div>' +
+        '<div class="talk-less-wrap"><button type="button" class="talk-see-less" aria-label="Show fewer talks + presentations">Fewer talks</button></div></div>' +
         '</details>';
     }
     return html;

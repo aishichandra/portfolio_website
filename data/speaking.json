@@ -13,7 +13,7 @@
     {
       "date": "March 2026",
       "org": "NICAR",
-      "title": "Clustering and mapping text data",
+      "title": "Clustering + mapping text data",
       "titleUrl": "https://github.com/TowCenter/llm-text-embeddings",
       "desc": "Hands-on session using large language model text embeddings to cluster and map NICAR conference sessions, and how reporters can adapt the workflow for their own text datasets.",
       "links": [
@@ -23,7 +23,7 @@
     {
       "date": "Feb 2026",
       "org": "Tow Center for Digital Journalism",
-      "title": "Search and News",
+      "title": "Search + News",
       "titleUrl": "https://www.youtube.com/watch?v=MsH_5rzTDb8",
       "desc": "Panel on how AI search and chatbots are changing how people find news, what that means for traffic and attribution, and how journalists should respond.",
       "links": [
@@ -45,7 +45,7 @@
     {
       "date": "May 2025",
       "org": "SPARC",
-      "title": "OA, Attribution, and Addressing Faculty AI Concerns",
+      "title": "OA, Attribution, + Addressing Faculty AI Concerns",
       "titleUrl": "https://sparcopen.org/our-work/webinar-recordings/",
       "desc": "Webcast for librarians and faculty on how open access and attribution work in the age of AI tools, and how to address common concerns about reuse of scholarship.",
       "links": []
