@@ -2378,23 +2378,6 @@ a:hover {
     rotate: -4deg;
   }
 
-  .doodle-kolam figcaption {
-    position: relative;
-    align-self: end;
-    text-align: right;
-    font-size: 1rem;
-    rotate: -8deg;
-  }
-
-  .kolam-caption-arrow {
-    position: absolute;
-    right: .35rem;
-    bottom: 100%;
-    width: 2.75rem;
-    height: auto;
-    pointer-events: none;
-  }
-
   .doodle-camera figcaption {
     position: absolute;
     top: 0;
@@ -2418,14 +2401,13 @@ a:hover {
   .sketch-marginalia > :nth-child(2),
   .sketch-marginalia > :nth-child(4),
   .sketch-marginalia > :nth-child(7),
-  .sketch-marginalia > :nth-child(9),
-  .sketch-marginalia > :nth-child(11) { right: calc(100% + 54px); }
+  .sketch-marginalia > :nth-child(8),
+  .sketch-marginalia > :nth-child(10) { right: calc(100% + 54px); }
 
   .sketch-marginalia > :nth-child(3),
   .sketch-marginalia > :nth-child(5),
   .sketch-marginalia > :nth-child(6),
-  .sketch-marginalia > :nth-child(8),
-  .sketch-marginalia > :nth-child(10) { left: calc(100% + 54px); }
+  .sketch-marginalia > :nth-child(9) { left: calc(100% + 54px); }
 
   .sketch-marginalia > :nth-child(1) { top: 18%; transform: rotate(-5deg); }
   .sketch-marginalia > :nth-child(2) { top: 1%; transform: rotate(3deg); }
@@ -2441,10 +2423,9 @@ a:hover {
   .sketch-marginalia > :nth-child(5) { top: 42%; transform: rotate(5deg); }
   .sketch-marginalia > :nth-child(6) { top: 84%; transform: rotate(-3deg); }
   .sketch-marginalia > :nth-child(7) { top: 73%; transform: rotate(4deg); }
-  .sketch-marginalia > .doodle-kolam { top: 25%; transform: rotate(4deg); }
-  .sketch-marginalia > :nth-child(9) { top: 35%; transform: rotate(-5deg); }
+  .sketch-marginalia > :nth-child(8) { top: 35%; transform: rotate(-5deg); }
   .sketch-marginalia > .doodle-window { top: 69%; transform: rotate(3deg); }
-  .sketch-marginalia > :nth-child(11) { top: 89%; height: 11%; transform: rotate(-4deg); }
+  .sketch-marginalia > :nth-child(10) { top: 89%; height: 11%; transform: rotate(-4deg); }
 }
 
 /* Shared home grid: labels and images | reading column. */
