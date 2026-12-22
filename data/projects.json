@@ -6,7 +6,7 @@
       "imageAlt": "Illustration for The Examination’s investigation into Red Bull’s ties to energy drink research",
       "title": "How AI helped us uncover Red Bull’s influence on energy drink research",
       "date": "July 2026",
-      "descriptionHtml": "We used an LLM to map financial ties between energy drink companies and researchers for The Examination. We verified the extracted disclosures and built a network graph to help reporters find leads.",
+      "descriptionHtml": "We used a language model to scan researchers’ disclosures in PubMed for financial ties to companies. We verified those ties and mapped them in a network graph. The Examination used this method to investigate <a href=\"https://www.theexamination.org/articles/red-bull-funded-research-energy-drinks-alcohol\" target=\"_blank\" rel=\"noopener\">Red Bull’s funding of studies on mixing energy drinks with alcohol</a> and <a href=\"https://www.theexamination.org/articles/riccardo-polosa-juul-vaping-research?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=te_post\" target=\"_blank\" rel=\"noopener\">vaping researcher Riccardo Polosa’s ties to Juul</a>.",
       "tags": ["data analysis"]
     },
     {

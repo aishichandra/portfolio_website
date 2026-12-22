@@ -4,7 +4,7 @@
  * Bump CACHE_VERSION when you change data/*.json so browsers fetch fresh data.
  */
 (function () {
-  var CACHE_VERSION = '60';
+  var CACHE_VERSION = '61';
   function escapeHtml(text) {
     if (!text) return '';
     var div = document.createElement('div');
